@@ -1,14 +1,18 @@
-# Agent Skill Manager
+<div align="center">
 
-English | [简体中文](README_zh.md)
+# Agent Skill Manager
 
 Let your agent **discover Skills, manage them, and use installed Skills to complete tasks**.
 
+**English** · [简体中文](README_zh.md)
+
+[Install](#install-the-skill) · [Usage](#use-the-skill) · [Screenshots](#screenshots) · [Desktop apps](#desktop-apps)
+
+[Improvements](#suggested-improvements) · [Support](#support-the-author) · [License & contributions](#license-feedback-and-contributions)
+
+</div>
+
 Agent Skill Manager includes the **`agent-skill-decision-maker` Skill** for your agent, a local web dashboard, and macOS / Windows desktop apps. All three interfaces share the same Skill directories and management logic. No cloud deployment or model API key is required for the manager.
-
-> This project uses the [PolyForm Noncommercial 1.0.0](LICENSE) license, which permits using, modifying, and distributing the source for noncommercial purposes. Because it restricts commercial use, this is a source-available project, not an OSI-defined open-source project. Third-party components and brand assets retain their own terms.
-
-[Install the Skill](#install-the-skill) · [Use the Skill](#use-the-skill) · [Screenshots](#screenshots) · [Desktop apps](#desktop-apps) · [Suggested improvements](#suggested-improvements) · [Support the author](#support-the-author)
 
 ## Features
 
@@ -35,15 +39,32 @@ Run `node scripts/start.mjs` from the Skill directory to open the dashboard in y
 
 Use the agent grid to filter Skills and the **Uninstall history** tab to review removed copies. Search or bulk-uninstall from the Skill list, or use **import skill** to add a new Skill. Select a Skill to inspect its installed copies, read `SKILL.md`, or edit its instructions in the details panel. Language and appearance controls are at the top right.
 
-![Web dashboard showing agent filters, the Skill library, and installation details](docs/images/web-ui.png)
+<p align="center">
+  <a href="docs/images/web-ui.png">
+    <img src="docs/images/web-ui.png" alt="Web dashboard showing agent filters, the Skill library, and installation details" width="960">
+  </a>
+</p>
 
-### macOS
+### Desktop previews
 
-![macOS desktop dashboard showing the Skill library, agent filters, and Skill management](docs/images/macos-ui.png)
-
-### Windows
-
-![Windows desktop dashboard preview showing the Skill library, agent filters, and Skill management](docs/images/windows-ui.png)
+<table>
+  <thead>
+    <tr>
+      <th align="center" width="50%">macOS</th>
+      <th align="center" width="50%">Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <a href="docs/images/macos-ui.png"><img src="docs/images/macos-ui.png" alt="macOS desktop dashboard preview" width="420"></a>
+      </td>
+      <td align="center">
+        <a href="docs/images/windows-ui.png"><img src="docs/images/windows-ui.png" alt="Windows desktop dashboard preview" width="420"></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## Install the Skill
 
@@ -247,7 +268,7 @@ agent-skill-manager/
 │   └── test/                           # CLI, API, browser, and conversation acceptance tests
 ├── agent-skill-decision-maker-macOS/    # Swift / WKWebView shell and DMG build
 ├── agent-skill-decision-maker-windows/  # Electron shell and portable ZIP build
-├── docs/images/                        # Screenshots and donation placeholders
+├── docs/images/                        # Screenshots and donation images
 ├── LICENSE                             # PolyForm Noncommercial 1.0.0
 ├── NOTICE                              # Copyright and required notices
 └── THIRD_PARTY_NOTICES.md               # Third-party components and icon notices
@@ -277,18 +298,20 @@ The author welcomes contributions focused on **reducing macOS and Windows packag
 
 These are suggested directions and have not all been implemented. Issues with measurements and reproducible proposals are welcome.
 
-## License, feedback, and contributions
-
-Original project code is provided under [PolyForm Noncommercial 1.0.0](LICENSE). Noncommercial uses permitted by the license are allowed; commercial use requires separate permission from the author. The full license governs the rights and restrictions. Preserve [NOTICE](NOTICE) and the relevant licenses when distributing source, modified versions, or apps. The standalone Skill and desktop builds include the project license files.
-
-Third-party dependencies, agent logos, and trademarks are not relicensed by this project. See [third-party notices](THIRD_PARTY_NOTICES.md) and [icon sources](agent-skill-decision-maker/references/agent-icons.md).
-
-Maintainer: [marx0910](https://github.com/marx0910). To report a bug, suggest a feature, or discuss commercial licensing, open an [issue](https://github.com/marx0910/agent-skill-manager/issues). Include your operating system, Node.js version, reproduction steps, and error output with private paths removed. Pull requests are welcome. Ensure you have the right to contribute the code under this project's license and include validation relevant to your changes.
-
 ## Support the author
 
 If this project helps you, consider starring it, reporting issues, or making a voluntary donation. Donations do not change the noncommercial license or purchase commercial usage rights.
 
-| WeChat Pay | Alipay |
-| :---: | :---: |
-| ![WeChat Pay QR code placeholder](docs/images/donate-wechat.svg) | ![Alipay QR code placeholder](docs/images/donate-alipay.svg) |
+<p align="left">
+  <img src="docs/images/donate-wechat.png" alt="WeChat Pay QR code" width="200">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/images/donate-alipay.png" alt="Alipay QR code" width="200">
+</p>
+
+## License, feedback, and contributions
+
+Original project code is provided under [PolyForm Noncommercial 1.0.0](LICENSE). Noncommercial uses permitted by the license are allowed; commercial use requires separate permission from the author. The full license governs the rights and restrictions. Preserve [NOTICE](NOTICE) and the relevant licenses when distributing source, modified versions, or apps. The standalone Skill and desktop builds include the project license files. Because it restricts commercial use, this is a source-available project, not an OSI-defined open-source project.
+
+Third-party dependencies, agent logos, and trademarks are not relicensed by this project. See [third-party notices](THIRD_PARTY_NOTICES.md) and [icon sources](agent-skill-decision-maker/references/agent-icons.md).
+
+Maintainer: [marx0910](https://github.com/marx0910). To report a bug, suggest a feature, or discuss commercial licensing, open an [issue](https://github.com/marx0910/agent-skill-manager/issues). Include your operating system, Node.js version, reproduction steps, and error output with private paths removed. Pull requests are welcome. Ensure you have the right to contribute the code under this project's license and include validation relevant to your changes.

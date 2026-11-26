@@ -1,14 +1,18 @@
-# Agent Skill Manager
+<div align="center">
 
-[English](README.md) | 简体中文
+# Agent Skill Manager
 
 让 Agent 帮你**找 Skill、管理 Skill，并调用已安装的 Skill 完成任务**。
 
+[English](README.md) · **简体中文**
+
+[安装 Skill](#安装-skill) · [使用 Skill](#使用-skill) · [界面预览](#界面预览) · [桌面应用](#桌面应用)
+
+[优化方向](#作者建议优化方向) · [支持作者](#支持作者) · [许可与贡献](#许可反馈与贡献)
+
+</div>
+
 Agent Skill Manager 包含可安装到 Agent 的 **`agent-skill-decision-maker` Skill**、本地 Web 管理后台，以及 macOS / Windows 桌面应用。三个入口共用技能目录与管理逻辑，无需部署云服务，也不需要为管理器配置模型 API Key。
-
-> 本项目采用 [PolyForm Noncommercial 1.0.0](LICENSE)，提供非商业用途的源码使用、修改与分发许可。因包含非商业限制，属于源码公开项目，不属于 OSI 定义的开源许可。第三方组件与品牌资源保留其原有条款。
-
-[安装 Skill](#安装-skill) · [使用 Skill](#使用-skill) · [界面预览](#界面预览) · [桌面应用](#桌面应用) · [作者建议优化方向](#作者建议优化方向) · [支持作者](#支持作者)
 
 ## 能做什么
 
@@ -35,15 +39,32 @@ Agent Skill Manager 包含可安装到 Agent 的 **`agent-skill-decision-maker` 
 
 通过上方 Agent 网格筛选技能，切换「卸载记录」标签查看已卸载的副本。技能列表支持搜索和批量卸载，点击「导入 Skill」可添加新技能。选中 Skill 后，可在右侧详情中查看各安装副本、阅读 `SKILL.md` 或编辑说明。右上角可切换语言和外观。
 
-![Web 管理后台：Agent 筛选、技能库与安装详情](docs/images/web-ui.png)
+<p align="center">
+  <a href="docs/images/web-ui.png">
+    <img src="docs/images/web-ui.png" alt="Web 管理后台：Agent 筛选、技能库与安装详情" width="960">
+  </a>
+</p>
 
-### macOS
+### 桌面预览
 
-![macOS 桌面后台页面：技能清单、Agent 筛选和技能管理](docs/images/macos-ui.png)
-
-### Windows
-
-![Windows 桌面后台页面预览：技能清单、Agent 筛选和技能管理](docs/images/windows-ui.png)
+<table>
+  <thead>
+    <tr>
+      <th align="center" width="50%">macOS</th>
+      <th align="center" width="50%">Windows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">
+        <a href="docs/images/macos-ui.png"><img src="docs/images/macos-ui.png" alt="macOS 桌面后台预览" width="420"></a>
+      </td>
+      <td align="center">
+        <a href="docs/images/windows-ui.png"><img src="docs/images/windows-ui.png" alt="Windows 桌面后台预览" width="420"></a>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## 安装 Skill
 
@@ -247,7 +268,7 @@ agent-skill-manager/
 │   └── test/                           # CLI、API、浏览器与对话验收
 ├── agent-skill-decision-maker-macOS/    # Swift / WKWebView 外壳与 DMG 构建
 ├── agent-skill-decision-maker-windows/  # Electron 外壳与便携 ZIP 构建
-├── docs/images/                        # UI 截图和打赏占位图
+├── docs/images/                        # UI 截图和打赏图片
 ├── LICENSE                             # PolyForm Noncommercial 1.0.0
 ├── NOTICE                              # 版权与保留声明
 └── THIRD_PARTY_NOTICES.md               # 第三方组件与图标说明
@@ -277,18 +298,20 @@ npm run test:web:ui
 
 这些是建议方向，尚未全部实现；欢迎在 Issue 中提供测量数据和可复现方案。
 
-## 许可、反馈与贡献
-
-本项目原创代码按 [PolyForm Noncommercial 1.0.0](LICENSE) 提供。允许许可证规定的非商业用途；商业用途需另外取得作者授权。具体权利与限制以许可证全文为准。分发源码、修改版或应用时应保留 [NOTICE](NOTICE) 及相关许可；独立 Skill 和桌面构建均随附项目许可文件。
-
-第三方依赖、Agent 标识与商标不因本项目许可而重新授权，详见 [第三方说明](THIRD_PARTY_NOTICES.md) 和 [图标来源](agent-skill-decision-maker/references/agent-icons.md)。
-
-维护者：[marx0910](https://github.com/marx0910)。反馈问题、提出功能需求或联系商业授权，请提交 [Issue](https://github.com/marx0910/agent-skill-manager/issues)。提交问题时附操作系统、Node.js 版本、复现步骤与去除私人路径的错误输出。欢迎 Pull Request；提交贡献时请确认有权按本项目许可提供相关代码，并附与改动相关的验证结果。
-
 ## 支持作者
 
 如果这个项目帮到了你，欢迎 Star、反馈问题或自愿打赏。打赏不会改变项目的非商业许可，也不代表购买商业授权。
 
-| 微信 | 支付宝 |
-| :---: | :---: |
-| ![微信收款码占位图](docs/images/donate-wechat.svg) | ![支付宝收款码占位图](docs/images/donate-alipay.svg) |
+<p align="left">
+  <img src="docs/images/donate-wechat.png" alt="微信收款码" width="200">
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="docs/images/donate-alipay.png" alt="支付宝收款码" width="200">
+</p>
+
+## 许可、反馈与贡献
+
+本项目原创代码按 [PolyForm Noncommercial 1.0.0](LICENSE) 提供。允许许可证规定的非商业用途；商业用途需另外取得作者授权。具体权利与限制以许可证全文为准。分发源码、修改版或应用时应保留 [NOTICE](NOTICE) 及相关许可；独立 Skill 和桌面构建均随附项目许可文件。 本项目包含非商业限制，属于源码公开项目，不属于 OSI 定义的开源许可。
+
+第三方依赖、Agent 标识与商标不因本项目许可而重新授权，详见 [第三方说明](THIRD_PARTY_NOTICES.md) 和 [图标来源](agent-skill-decision-maker/references/agent-icons.md)。
+
+维护者：[marx0910](https://github.com/marx0910)。反馈问题、提出功能需求或联系商业授权，请提交 [Issue](https://github.com/marx0910/agent-skill-manager/issues)。提交问题时附操作系统、Node.js 版本、复现步骤与去除私人路径的错误输出。欢迎 Pull Request；提交贡献时请确认有权按本项目许可提供相关代码，并附与改动相关的验证结果。
