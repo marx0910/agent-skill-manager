@@ -27,7 +27,15 @@ The manager supports directories for 15 tools: Codex, Cursor, Claude Code, Gemin
 
 ## Screenshots
 
-These previews show the desktop dashboard content area with demo Skills. The Windows preview was rendered on macOS.
+These previews show the web and desktop dashboards with demo Skills. The Windows preview was rendered on macOS.
+
+### Web dashboard
+
+Run `node scripts/start.mjs` from the Skill directory to open the dashboard in your browser at [http://127.0.0.1:4316](http://127.0.0.1:4316). See [opening the dashboard](#open-the-dashboard-without-an-agent) for setup and port options.
+
+Use the agent grid to filter Skills and the **Uninstall history** tab to review removed copies. Search or bulk-uninstall from the Skill list, or use **import skill** to add a new Skill. Select a Skill to inspect its installed copies, read `SKILL.md`, or edit its instructions in the details panel. Language and appearance controls are at the top right.
+
+![Web dashboard showing agent filters, the Skill library, and installation details](docs/images/web-ui.png)
 
 ### macOS
 

@@ -27,7 +27,15 @@ Agent Skill Manager 包含可安装到 Agent 的 **`agent-skill-decision-maker` 
 
 ## 界面预览
 
-以下为使用演示 Skill 数据的桌面后台内容区域预览。Windows 预览在 macOS 上渲染。
+以下为使用演示 Skill 数据的 Web 与桌面后台预览。Windows 预览在 macOS 上渲染。
+
+### Web 管理后台
+
+在 Skill 目录运行 `node scripts/start.mjs`，即可在浏览器打开 [http://127.0.0.1:4316](http://127.0.0.1:4316)。初始化和端口设置见[直接打开后台](#不通过-agent直接打开后台)。
+
+通过上方 Agent 网格筛选技能，切换「卸载记录」标签查看已卸载的副本。技能列表支持搜索和批量卸载，点击「导入 Skill」可添加新技能。选中 Skill 后，可在右侧详情中查看各安装副本、阅读 `SKILL.md` 或编辑说明。右上角可切换语言和外观。
+
+![Web 管理后台：Agent 筛选、技能库与安装详情](docs/images/web-ui.png)
 
 ### macOS
 
