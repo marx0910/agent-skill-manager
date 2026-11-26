@@ -1,0 +1,32 @@
+.bulk-remove-body { min-width: 0; }
+.bulk-remove-status { display: grid; gap: 9px; margin-bottom: 12px; }
+.bulk-remove-status progress { width: 100%; height: 5px; accent-color: var(--action); }
+.bulk-remove-list {
+  max-height: min(50dvh, 28rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--line);
+}
+.bulk-remove-list li + li { border-top: 1px solid var(--line); }
+.bulk-remove-choice, .bulk-remove-outcome {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 10px;
+  padding: 12px 4px;
+}
+.bulk-remove-choice { cursor: pointer; }
+.bulk-remove-choice:hover { background: var(--soft); }
+.bulk-remove-choice input { align-self: start; margin-top: 2px; }
+.bulk-remove-entry { display: grid; min-width: 0; gap: 4px; }
+.bulk-remove-identity { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+.bulk-remove-name { flex: 1 1 auto; font-weight: 650; overflow-wrap: anywhere; }
+.bulk-remove-tool { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 12px; }
+.bulk-remove-tool .tool-mark { --mark-size: 17px; }
+.bulk-remove-entry code { overflow-wrap: anywhere; font-size: 11px; color: var(--muted); }
+.bulk-remove-symbol { margin-top: 2px; }
+.bulk-remove-symbol[data-state='success'] { color: var(--success); }
+.bulk-remove-symbol[data-state='error'], .bulk-remove-error { color: var(--danger); }
+.bulk-remove-backup { display: grid; gap: 2px; padding: 6px 9px; background: var(--soft); border-radius: 7px; }
+.bulk-remove-backup span { font-size: 11px; font-weight: 650; }
+.bulk-remove-error { font-size: 12px; overflow-wrap: anywhere; }

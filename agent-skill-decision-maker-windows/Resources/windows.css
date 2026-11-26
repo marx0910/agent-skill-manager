@@ -1,0 +1,6 @@
+:root {
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', 'Microsoft YaHei UI', system-ui, sans-serif;
+  --mono: 'Cascadia Mono', Consolas, monospace;
+}
+
+:root[data-theme='dark'] .modal::backdrop { background: #000a; }

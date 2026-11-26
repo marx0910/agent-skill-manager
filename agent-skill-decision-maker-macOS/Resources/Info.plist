@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>Agent skill manager</string>
+    <key>CFBundleExecutable</key>
+    <string>SkillDock</string>
+    <key>CFBundleIconFile</key>
+    <string>SkillDock</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.skilldock.macos</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Agent skill manager</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>2</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.developer-tools</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>13.5</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+    </dict>
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>Agent skill manager imports skill packages and manages agent skill directories you use on the Desktop.</string>
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>Agent skill manager imports skill packages and manages agent skill directories you use in Documents.</string>
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>Agent skill manager imports skill packages and manages agent skill directories you use in Downloads.</string>
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>Agent skill manager reads skill packages or agent skill directories you use on network volumes.</string>
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>Agent skill manager reads skill packages or agent skill directories you use on removable volumes.</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+</dict>
+</plist>

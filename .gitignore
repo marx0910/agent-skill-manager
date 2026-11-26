@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+/agent-skill-decision-maker/app/dist/
+
+# Local configuration, runtime state and packaging outputs
+.env
+.env.*
+!.env.example
+*.log
+.skill-dock/
+.skill-dock-backups/
+.build/
