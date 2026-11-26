@@ -1,47 +1,49 @@
 # Agent Skill Manager
 
-让 Agent 帮你**找 Skill、管理 Skill，并调用已安装的 Skill 完成任务**。
+English | [简体中文](README_zh.md)
 
-Agent Skill Manager 包含可安装到 Agent 的 **`agent-skill-decision-maker` Skill**、本地 Web 管理后台，以及 macOS / Windows 桌面应用。三个入口共用技能目录与管理逻辑，无需部署云服务，也不需要为管理器配置模型 API Key。
+Let your agent **discover Skills, manage them, and use installed Skills to complete tasks**.
 
-> 本项目采用 [PolyForm Noncommercial 1.0.0](LICENSE)，提供非商业用途的源码使用、修改与分发许可。因包含非商业限制，属于源码公开项目，不属于 OSI 定义的开源许可。第三方组件与品牌资源保留其原有条款。
+Agent Skill Manager includes the **`agent-skill-decision-maker` Skill** for your agent, a local web dashboard, and macOS / Windows desktop apps. All three interfaces share the same Skill directories and management logic. No cloud deployment or model API key is required for the manager.
 
-[安装 Skill](#安装-skill) · [使用 Skill](#使用-skill) · [界面预览](#界面预览) · [桌面应用](#桌面应用) · [作者建议优化方向](#作者建议优化方向) · [支持作者](#支持作者)
+> This project uses the [PolyForm Noncommercial 1.0.0](LICENSE) license, which permits using, modifying, and distributing the source for noncommercial purposes. Because it restricts commercial use, this is a source-available project, not an OSI-defined open-source project. Third-party components and brand assets retain their own terms.
 
-## 能做什么
+[Install the Skill](#install-the-skill) · [Use the Skill](#use-the-skill) · [Screenshots](#screenshots) · [Desktop apps](#desktop-apps) · [Suggested improvements](#suggested-improvements) · [Support the author](#support-the-author)
 
-| 能力 | 使用方式 |
+## Features
+
+| Capability | What you can do |
 | --- | --- |
-| 在线发现 | 用自然语言描述任务，搜索并核实适合的 Skill，给出用途、来源和安装建议。 |
-| 本机管理 | 导入目录或 ZIP，同时安装到多个 Agent，查询安装位置、阅读技能说明。 |
-| 能力编排 | 根据任务匹配本机已安装的 Skill，读取其说明，交给当前 Agent 执行。 |
-| 编辑与卸载 | 在后台编辑 `SKILL.md`，单个或批量卸载；卸载时保留备份。 |
-| 历史与恢复 | 查询卸载记录、恢复指定版本；支持批量恢复和确认后永久清理备份。 |
-| 图形后台 | 中英文、亮色 / 暗色 / 跟随系统、按 Agent 筛选、搜索和分页。 |
+| Online discovery | Describe a task in natural language, find and verify suitable Skills, and get explanations, sources, and installation suggestions. |
+| Local management | Import folders or ZIP files into multiple agents, locate installations, and read Skill instructions. |
+| Skill orchestration | Match a task to an installed Skill, read its instructions, and have the current agent execute it. |
+| Editing and removal | Edit `SKILL.md` in the dashboard and uninstall individual or multiple copies, with backups retained. |
+| History and recovery | Review uninstall history, restore a specific version, restore multiple entries, or permanently clear backups after confirmation. |
+| Dashboard | English and Chinese, light / dark / system themes, agent filters, search, and pagination. |
 
-支持 Codex、Cursor、Claude Code、Gemini CLI、OpenCode、Grok Build、Antigravity CLI、GitHub Copilot CLI、DeepSeek Harness、Kimi Code、WorkBuddy、MiniMax Code、Hermes Agent、Pi、Oh My Pi，共 15 个工具目录适配。详见 [Agent 工具与读取范围](agent-skill-decision-maker/references/agent-tools.md)。
+The manager supports directories for 15 tools: Codex, Cursor, Claude Code, Gemini CLI, OpenCode, Grok Build, Antigravity CLI, GitHub Copilot CLI, DeepSeek Harness, Kimi Code, WorkBuddy, MiniMax Code, Hermes Agent, Pi, and Oh My Pi. See [supported agents and scan scope](agent-skill-decision-maker/references/agent-tools.md).
 
-**完整能力来自“宿主 Agent + 本 Skill + 已安装的目标 Skill”。** 管理器负责发现、管理和路由，不包含独立的大模型服务，也不会替代目标 Skill 所需的工具、账户或依赖。CC Switch 不是必需安装项；存在其本机目录配置时会读取并使用。
+**Full functionality comes from the host agent, this Skill, and the installed Skill selected for your task.** The manager handles discovery, management, and routing. It does not include a standalone model service or replace the tools, accounts, or dependencies required by other Skills. CC Switch is optional; the manager uses its local directory configuration when present.
 
-## 界面预览
+## Screenshots
 
-以下图片使用隔离的演示技能数据，由项目实际桌面后台页面渲染生成。展示应用内容区域；Windows 图片在 macOS 上渲染其 Windows 专用页面，不代表 Windows 原生窗口或原生运行验收。
+These previews show the desktop dashboard content area with demo Skills. The Windows preview was rendered on macOS.
 
 ### macOS
 
-![macOS 桌面后台页面：技能清单、Agent 筛选和技能管理](docs/images/macos-ui.png)
+![macOS desktop dashboard showing the Skill library, agent filters, and Skill management](docs/images/macos-ui.png)
 
 ### Windows
 
-![Windows 桌面后台页面预览：技能清单、Agent 筛选和技能管理](docs/images/windows-ui.png)
+![Windows desktop dashboard preview showing the Skill library, agent filters, and Skill management](docs/images/windows-ui.png)
 
-## 安装 Skill
+## Install the Skill
 
-### 1. 准备环境并下载
+### 1. Prepare your environment and download the source
 
-- 安装 **Node.js 24**（推荐；Skill 也支持 Node.js 22.12 及以上的 22.x）与随附的 npm。
-- 使用支持加载 `SKILL.md`、访问本机文件并执行终端命令的 Agent。
-- 首次安装依赖需要访问 npm registry；在线发现另需网络。初始化完成后，本机管理不依赖在线服务。
+- Install **Node.js 24** (recommended) and its bundled npm. The Skill also supports Node.js 22.x from version 22.12 onward.
+- Use an agent that can load `SKILL.md`, access local files, and run terminal commands.
+- The initial dependency installation requires access to the npm registry. Online discovery also requires network access. After setup, local management does not depend on online services.
 
 ```bash
 git clone https://github.com/marx0910/agent-skill-manager.git
@@ -50,44 +52,44 @@ npm ci --include=dev --ignore-scripts
 npm run build
 ```
 
-没有 Git 也可以在 GitHub 点击 **Code → Download ZIP**，解压后在 `agent-skill-decision-maker` 目录执行两条 npm 命令。Windows 可使用 PowerShell 执行这些命令；若本机策略阻止 `npm.ps1`，将命令中的 `npm` 换成 `npm.cmd`。
+Without Git, select **Code → Download ZIP** on GitHub, extract the archive, and run the two npm commands in the `agent-skill-decision-maker` directory. On Windows, you can use PowerShell. If local policy blocks `npm.ps1`, replace `npm` with `npm.cmd` in the commands.
 
-请保留**整个 Skill 目录**，不能只复制 `SKILL.md`。运行时也会读取 `scripts/`、`references/`、`app/src/locales/` 等文件；依赖锁文件用于重建相同的依赖版本。
+Install the **entire Skill directory**, including its supporting files and dependency lockfile, so that all features and dependencies are available.
 
-### 2. 安装到目标 Agent
+### 2. Install into your agent
 
-仍在 `agent-skill-decision-maker` 目录执行：
+Still in the `agent-skill-decision-maker` directory, run:
 
 ```bash
-# 查看支持的工具 ID 以及本机实际安装目录
+# Show supported tool IDs and their actual local installation directories
 node scripts/skillctl.mjs tools
 
-# 先校验，再安装到 Codex（最后的 . 表示当前完整 Skill 目录）
+# Validate, then install into Codex (. refers to the entire current Skill directory)
 node scripts/skillctl.mjs validate -- .
 node scripts/skillctl.mjs import --tool codex -- .
 ```
 
-将 `codex` 换成 `cursor` 或 `claude` 即可安装到其他工具。一次安装到多个工具：
+Replace `codex` with `cursor` or `claude` to install into another tool. To install into multiple tools at once:
 
 ```bash
 node scripts/skillctl.mjs import --tool cursor --tool claude -- .
 ```
 
-导入结果的 `installed[].path` 是实际安装路径。默认路径示例：
+The import result's `installed[].path` contains each actual installation path. Default examples:
 
-| Agent | macOS / Linux 默认路径 | Windows 默认路径 |
+| Agent | Default macOS / Linux path | Default Windows path |
 | --- | --- | --- |
 | Codex | `~/.codex/skills/agent-skill-decision-maker` | `%USERPROFILE%\.codex\skills\agent-skill-decision-maker` |
 | Cursor | `~/.cursor/skills/agent-skill-decision-maker` | `%USERPROFILE%\.cursor\skills\agent-skill-decision-maker` |
 | Claude Code | `~/.claude/skills/agent-skill-decision-maker` | `%USERPROFILE%\.claude\skills\agent-skill-decision-maker` |
 
-如果设置过工具环境变量或 CC Switch 配置目录，以 `tools` 和导入结果为准。同名安装已存在时，导入会提示冲突并保留原文件；请先核对、备份或卸载旧副本。
+If you have configured tool environment variables or custom directories in CC Switch, use the paths reported by `tools` and the import result. If an installation with the same name already exists, import reports a conflict and preserves the existing files. Review, back up, or uninstall the old copy first.
 
-### 3. 初始化已安装的副本
+### 3. Initialize each installed copy
 
-**这一步必做：导入会排除 `node_modules`，只在下载目录安装依赖不等于初始化了 Agent 内的副本。** 对每个 `installed[].path` 分别执行以下命令。
+**This step is required: import excludes `node_modules`. Installing dependencies in the downloaded source directory does not initialize the copies installed in your agents.** Run the following commands separately in each `installed[].path`.
 
-macOS / Linux，以 Codex 默认路径为例：
+On macOS / Linux, using Codex's default path as an example:
 
 ```bash
 cd "$HOME/.codex/skills/agent-skill-decision-maker"
@@ -96,7 +98,7 @@ npm run build
 node scripts/skillctl.mjs search --tool codex --exact -- agent-skill-decision-maker
 ```
 
-Windows PowerShell，以 Codex 默认路径为例：
+In Windows PowerShell, using Codex's default path as an example:
 
 ```powershell
 Set-Location "$env:USERPROFILE\.codex\skills\agent-skill-decision-maker"
@@ -105,76 +107,76 @@ npm run build
 node scripts/skillctl.mjs search --tool codex --exact -- agent-skill-decision-maker
 ```
 
-查询结果应包含该工具中的安装。然后在 Agent 中新开会话或刷新 Skill 列表，开始使用下面的自然语言指令。Skill 在各宿主中的自动发现和调用入口，以宿主实际支持为准。
+The search result should include the installation for that tool. Start a new conversation or refresh your agent's Skill list, then try the natural-language requests below. Automatic discovery and invocation depend on the host agent's supported Skill mechanisms.
 
-## 使用 Skill
+## Use the Skill
 
-### 用自然语言管理技能
+### Manage Skills with natural language
 
-在已经安装本 Skill 的 Agent 中，可以明确说“使用 `agent-skill-decision-maker`”，再描述需求。以下示例可直接改成你的任务：
+In an agent where this Skill is installed, explicitly ask it to “use `agent-skill-decision-maker`” and describe what you need. Adapt these examples to your task:
 
-| 你想做什么 | 可以这样说 |
+| Goal | Example request |
 | --- | --- |
-| 查看已安装技能 | “使用 agent-skill-decision-maker，列出 Codex 已安装的 Skill。” |
-| 导入目录或 ZIP | “把下载目录里的 example-skill.zip 导入 Cursor 和 Claude Code。” |
-| 确认安装位置 | “example-skill 安装在哪些 Agent 里？列出实际路径。” |
-| 了解用法 | “解释 Codex 中的 example-skill 能做什么，给我几个使用示例。” |
-| 找新技能 | “帮我找适合游戏策划、游戏设计文档的 Skill，并说明推荐理由和来源。” |
-| 调用已有能力 | “用我已经安装的技能，写一份面向移动端的游戏策划案，包含核心循环和数值框架。” |
-| 查询历史 | “查看最近从 Codex 卸载的 release-notes 的记录。” |
-| 恢复技能 | “恢复 Codex 里最近一次卸载的 release-notes。” |
-| 批量整理 | “打开后台，我要核对并批量卸载不用的技能。” |
+| List installed Skills | “Use agent-skill-decision-maker to list the Skills installed in Codex.” |
+| Import a folder or ZIP | “Import example-skill.zip from my Downloads folder into Cursor and Claude Code.” |
+| Locate installations | “Which agents have example-skill installed? Show the actual paths.” |
+| Understand a Skill | “Explain what example-skill in Codex can do and give me a few usage examples.” |
+| Discover new Skills | “Find Skills for game planning and game design documents. Explain why they fit and link to their sources.” |
+| Use an installed capability | “Use my installed Skills to write a mobile game design document, including the core loop and a game balance framework.” |
+| Check history | “Show the recent uninstall records for release-notes in Codex.” |
+| Restore a Skill | “Restore the most recently uninstalled copy of release-notes in Codex.” |
+| Clean up multiple Skills | “Open the dashboard so I can review and uninstall unused Skills in bulk.” |
 
-导入时请提供可访问的本机路径。只有聊天附件、没有本机路径时，需先将附件保存到本机。导入会校验技能格式并复制文件，不会自动执行被导入技能中的脚本。
+For imports, provide an accessible local path. If you only have a chat attachment, save it locally first. Import validates the Skill format and copies its files; it does not automatically execute scripts from the imported Skill.
 
-Skill 默认在答复末尾提供 **“后台传送门”**，点击可进入本地后台。首次获取入口时会按需安装依赖并构建页面；完成上面的初始化后启动更快。
+By default, the Skill appends a **“后台传送门”** (dashboard portal) link to its responses. Click it to open the local dashboard. The first request for a portal link installs dependencies and builds the page as needed; completing the setup above makes startup faster.
 
-### 能力编排如何工作
+### How Skill orchestration works
 
-1. 区分“帮我找某类 Skill”和“用已有 Skill 完成任务”。找新能力走在线发现，执行任务先查本机安装。
-2. 优先检查当前 Agent 或你指定的工具，按技能描述匹配能力；指定名称时进行精确查询。
-3. 读取匹配安装副本的 `SKILL.md`，保留原任务和约束，通过宿主 Agent 的 Skill 机制调用；必要时按该说明执行。
-4. 返回实际产出，说明使用了哪个 Skill。有多个难以区分的候选时再澄清；没有可用安装时说明查找范围和原因。
+1. Distinguish “find a Skill for this” from “use an installed Skill to do this.” Discovery searches online; task execution starts with local installations.
+2. Check the current agent or the tool you specified first. Match capabilities using Skill descriptions, or use an exact search when you specify a Skill name.
+3. Read the selected installation's `SKILL.md`, preserve your original task and constraints, and invoke it through the host agent's Skill mechanism. When necessary, follow the instructions directly.
+4. Return the completed work and identify the Skill used. Ask for clarification when candidates cannot be distinguished reliably; if no usable installation exists, explain what was checked and why execution could not proceed.
 
-例如，游戏策划任务需要本机已有能处理该任务的 Skill。管理器不会仅凭技能名称假定能力，也不会在找不到时擅自下载并执行新技能。在线搜索会核实候选来源，只有明确要求安装时才进行安装。
+For example, a game design task needs an installed Skill capable of doing that work. The manager does not infer capabilities from a name alone or automatically download and execute a new Skill when no match is found. Online discovery verifies candidate sources, and installation requires an explicit request.
 
-详细规则：[已安装 Skill 的任务路由](agent-skill-decision-maker/references/installed-skill-routing.md) · [在线发现工作流](agent-skill-decision-maker/references/online-discovery.md)。
+For the detailed rules, see [routing tasks to installed Skills](agent-skill-decision-maker/references/installed-skill-routing.md) and the [online discovery workflow](agent-skill-decision-maker/references/online-discovery.md).
 
-### 恢复卸载过的 Skill
+### Restore an uninstalled Skill
 
-恢复会先查询卸载历史，再根据记录 ID 找回原安装路径。多 Agent 同名、多个卸载版本或时间不明确时，需要确认具体记录；原路径已被占用时不会直接覆盖。
+Recovery first queries uninstall history, then uses a record ID to restore the Skill to its original installation path. If there are matching names across agents, multiple removed versions, or an unclear date, the specific record must be identified first. An occupied destination is not overwritten.
 
 ```bash
-# 以下命令从已初始化的 Skill 目录执行
+# Run from an initialized Skill directory
 node scripts/skillctl.mjs history --tool codex --exact -- example-skill
-node scripts/skillctl.mjs restore -- "记录中的 ID"
+node scripts/skillctl.mjs restore -- "ID from the history record"
 ```
 
-后台还支持批量恢复和永久清除记录。**永久清除会删除所选备份，不能再通过该记录恢复**；已恢复到工具目录的技能会保留。详见 [卸载历史与恢复](agent-skill-decision-maker/references/restore-history.md)。
+The dashboard also supports batch recovery and permanent removal of history entries. **Permanently clearing an entry deletes its backup, so that record can no longer restore the Skill.** Copies already restored into a tool's directory are retained. See [uninstall history and recovery](agent-skill-decision-maker/references/restore-history.md).
 
-### 不通过 Agent，直接打开后台
+### Open the dashboard without an agent
 
-在已下载或已安装的 Skill 目录执行：
+From a downloaded or installed Skill directory, run:
 
 ```bash
 node scripts/start.mjs
 ```
 
-启动器会按需安装依赖、构建并打开 [本地后台](http://127.0.0.1:4316)。macOS 也可双击 `scripts/start.command`；Windows 安装了 Python 时可执行 `py scripts/start.py`。
+The launcher installs dependencies and builds the page as needed, then opens the [local dashboard](http://127.0.0.1:4316). On macOS, you can also double-click `scripts/start.command`. On Windows with Python installed, you can run `py scripts/start.py`.
 
 ```bash
-node scripts/start.mjs --no-open    # 前台运行，不自动打开浏览器；Ctrl+C 停止
-node scripts/start.mjs --port 4317  # 换一个端口
-node scripts/start.mjs --portal    # 复用或启动后台进程，只返回入口链接
+node scripts/start.mjs --no-open    # Run in the foreground without opening a browser; Ctrl+C stops it
+node scripts/start.mjs --port 4317  # Use a different port
+node scripts/start.mjs --portal    # Reuse or start a background server and return only the portal link
 ```
 
-后台可以导入本机目录、路径或 ZIP，选择多个 Agent，查看详情、编辑、卸载、恢复。桌面应用也提供这些管理功能；要在聊天中路由并执行任务，仍需将 Skill 安装到对应 Agent。
+In the dashboard, import local folders, paths, or ZIP files; select multiple agents; and inspect, edit, uninstall, or restore Skills. The desktop apps provide the same management features. To route and execute tasks in a conversation, install the Skill into the corresponding agent as well.
 
-更多界面操作、备份位置、上传限制和数据说明，见 [本地使用](agent-skill-decision-maker/references/local-usage.md)。
+For more dashboard instructions, backup locations, upload limits, and data storage details, see [local usage](agent-skill-decision-maker/references/local-usage.md).
 
-### 常用 CLI
+### Common CLI commands
 
-所有命令从 Skill 目录执行；在其他目录使用脚本的绝对路径。
+Run these commands from the Skill directory. From another directory, use the script's absolute path.
 
 ```bash
 node scripts/skillctl.mjs tools
@@ -186,66 +188,66 @@ node scripts/skillctl.mjs inspect --tool codex -- example-skill
 node scripts/skillctl.mjs history --tool codex
 ```
 
-非交互输出为 JSON，便于 Agent 读取。卸载通过后台完成，CLI 当前没有 `uninstall` 命令。
+Non-interactive output is JSON so agents can read it. Use the dashboard to uninstall Skills; the CLI currently has no `uninstall` command.
 
-### 常见问题
+### Troubleshooting
 
-- **Agent 看不到 Skill？** 核对导入返回的路径，确认安装在该工具的用户级原生 Skill 目录，初始化副本后新开会话。共享 `~/.agents/skills` 和项目内技能目录不计入本管理器的安装清单。
-- **报缺少模块？** 在实际安装副本内运行 `npm ci --include=dev --ignore-scripts`，再 `npm run build`。不要只在下载目录执行。
-- **本机无匹配技能？** 先查询已安装清单；需要新能力时再明确要求在线搜索。管理器不自带其他业务技能。
-- **在线查询失败？** 需要能访问 Skills CLI / skills.sh；宿主提供浏览能力时可以改用网页核实。网络错误不能当作“没有匹配”。
-- **后台端口冲突？** 使用 `--port 4317` 等其他端口；对话入口可设置 `SKILL_DOCK_PORT` 或传入 `--portal --port 4317`。
+- **The agent cannot find the Skill.** Check the path returned by import and confirm it is in that tool's native user-level Skill directory. Initialize the copy, then start a new conversation. The shared `~/.agents/skills` directory and project-level Skill directories are not included in this manager's installation inventory.
+- **A module is missing.** Run `npm ci --include=dev --ignore-scripts` and `npm run build` inside the actual installed copy, not only in the downloaded source directory.
+- **No installed Skill matches the task.** Check the installed list first, then explicitly request an online search if you need a new capability. The manager does not bundle other task-specific Skills.
+- **Online discovery fails.** Access to the Skills CLI / skills.sh is required. If the host agent can browse, it can verify candidates on the web instead. A network failure should not be reported as “no matches.”
+- **The dashboard port is occupied.** Use a different port, such as `--port 4317`. For the conversation portal, set `SKILL_DOCK_PORT` or pass `--portal --port 4317`.
 
-## 桌面应用
+## Desktop apps
 
-以下两端构建命令均从**仓库根目录**开始执行。请下载**完整仓库**并保持三个源码目录同级。Windows 构建复用 Skill 前后端及 macOS 中的共用桌面样式。
+Start each platform's build commands below from the **repository root**. Download the **complete repository** and keep the three source directories next to one another. The Windows build reuses the Skill frontend and backend, plus shared desktop styles from the macOS directory.
 
-### macOS 编译与运行
+### Build and run on macOS
 
-需要 macOS、支持 Swift 6 的 Xcode / Command Line Tools；脚本会下载并校验构建所需 Node.js。默认生成 Apple Silicon + Intel Universal DMG，运行要求 macOS 13.5 或以上。
+Building requires macOS and Xcode / Command Line Tools with Swift 6 support. The script downloads and verifies the Node.js runtime needed for the build. By default, it produces a Universal DMG for Apple Silicon and Intel. The app requires macOS 13.5 or later.
 
 ```bash
 cd agent-skill-decision-maker-macOS
 ./scripts/build-dmg.sh
-# 仅 Apple Silicon：./scripts/build-dmg.sh --arch arm64
+# Apple Silicon only: ./scripts/build-dmg.sh --arch arm64
 ```
 
-打开 `dist/AgentSkillManager-1.0.0-universal.dmg`，将应用拖入 Applications 后启动。应用自带运行时，使用者无需另装 Node.js。默认构建采用本地临时签名；正式签名、公证和验证见 [macOS 打包流程](agent-skill-decision-maker-macOS/打包流程.md)，架构见 [macOS 技术方案](agent-skill-decision-maker-macOS/技术方案.md)。
+Open `dist/AgentSkillManager-1.0.0-universal.dmg`, drag the app into Applications, and launch it. The app includes its runtime, so users do not need to install Node.js separately. Local builds use an ad hoc signature by default. For distribution signing, notarization, and verification, see the [macOS packaging guide](agent-skill-decision-maker-macOS/打包流程.md). See the [macOS technical design](agent-skill-decision-maker-macOS/技术方案.md) for architecture details.
 
-### Windows 编译与运行
+### Build and run on Windows
 
-在 Windows 或 macOS 构建，准备 Node.js 24 与 npm；脚本下载并校验 Electron 运行时。
+Build on Windows or macOS with Node.js 24 and npm installed. The script downloads and verifies the Electron runtime.
 
 ```powershell
 cd agent-skill-decision-maker-windows
 npm ci
 npm run build -- --arch x64
-# Windows on Arm：npm run build -- --arch arm64
+# Windows on Arm: npm run build -- --arch arm64
 ```
 
-整体解压 `dist/AgentSkillManager-1.0.0-windows-x64.zip`，运行其中的 `Agent skill manager.exe`。保留同级 DLL、`locales` 和 `resources`，不能只复制 EXE；使用者无需额外安装 Node.js。签名与目标 Windows 验证见 [Windows 打包流程](agent-skill-decision-maker-windows/打包流程.md)，架构见 [Windows 技术方案](agent-skill-decision-maker-windows/技术方案.md)。
+Extract the entire `dist/AgentSkillManager-1.0.0-windows-x64.zip` archive and run `Agent skill manager.exe` inside it. Keep the adjacent DLLs, `locales`, and `resources`; do not copy the EXE alone. Users do not need to install Node.js separately. For signing and validation on Windows, see the [Windows packaging guide](agent-skill-decision-maker-windows/打包流程.md). See the [Windows technical design](agent-skill-decision-maker-windows/技术方案.md) for architecture details.
 
-## 源码结构与验证
+## Source layout and verification
 
 ```text
 agent-skill-manager/
-├── agent-skill-decision-maker/          # Skill、CLI、本地服务、React 后台、测试
-│   ├── SKILL.md                        # Agent 入口与工作流
-│   ├── scripts/                        # 管理命令与启动器
-│   ├── app/                            # 后台源码及运行时语言资源
-│   ├── references/                     # 使用说明、编排规则和兼容目录
-│   └── test/                           # CLI、API、浏览器与对话验收
-├── agent-skill-decision-maker-macOS/    # Swift / WKWebView 外壳与 DMG 构建
-├── agent-skill-decision-maker-windows/  # Electron 外壳与便携 ZIP 构建
-├── docs/images/                        # UI 截图和打赏占位图
+├── agent-skill-decision-maker/          # Skill, CLI, local server, React dashboard, tests
+│   ├── SKILL.md                        # Agent entry point and workflows
+│   ├── scripts/                        # Management commands and launchers
+│   ├── app/                            # Dashboard source and runtime locale resources
+│   ├── references/                     # Usage, orchestration rules, supported directories
+│   └── test/                           # CLI, API, browser, and conversation acceptance tests
+├── agent-skill-decision-maker-macOS/    # Swift / WKWebView shell and DMG build
+├── agent-skill-decision-maker-windows/  # Electron shell and portable ZIP build
+├── docs/images/                        # Screenshots and donation placeholders
 ├── LICENSE                             # PolyForm Noncommercial 1.0.0
-├── NOTICE                              # 版权与保留声明
-└── THIRD_PARTY_NOTICES.md               # 第三方组件与图标说明
+├── NOTICE                              # Copyright and required notices
+└── THIRD_PARTY_NOTICES.md               # Third-party components and icon notices
 ```
 
-本仓库保留原技能与平台目录名，以保持技能标识和跨目录构建兼容。源码包含完整业务逻辑、静态资源、依赖锁文件和测试；不提交 `node_modules`、构建缓存及桌面二进制制品。
+The repository includes the complete application logic, static assets, dependency lockfiles, and tests. `node_modules`, build caches, and desktop binaries are not committed.
 
-从仓库根目录执行：
+From the repository root, run:
 
 ```bash
 cd agent-skill-decision-maker
@@ -255,32 +257,30 @@ npm test
 npm run test:web:ui
 ```
 
-浏览器测试需要本机 Google Chrome，或用 `CHROME_PATH` 指定 Chromium；测试使用隔离临时目录。平台制品验证见两端打包文档，自然语言编排的人工验收见 [对话验收说明](agent-skill-decision-maker/test/conversation-cases.md)。
+Browser tests require a local Google Chrome installation, or a Chromium executable specified with `CHROME_PATH`. Tests use isolated temporary directories. For platform artifact validation, see the packaging guides above. For manual validation of natural-language orchestration, see the [conversation acceptance scenarios](agent-skill-decision-maker/test/conversation-cases.md).
 
-## 作者建议优化方向
+## Suggested improvements
 
-欢迎优先围绕 **macOS、Windows 安装包大小优化** 提交改进：
+The author welcomes contributions focused on **reducing macOS and Windows package sizes**:
 
-- **macOS：** 优先按 `arm64` / `x86_64` 分架构分发，减少 Universal 包中双架构运行时的体积；测量 Node.js 与后端依赖占用，再评估后端打包和运行时裁剪。
-- **Windows：** 分析 Electron / Chromium 的主要占用，评估裁剪不使用的语言资源，以及基于 WebView2 的外壳方案；同时考虑运行时安装、离线使用和兼容性成本。
-- **共同方向：** 为每个架构记录压缩前后体积，建立体积预算；保留许可证，并回归导入、编辑、卸载、恢复、主题和离线启动。当前构建已仅携带生产依赖与编译后的前端，后续优化应以测量结果为依据。
+- **macOS:** Prioritize separate `arm64` / `x86_64` distributions to avoid shipping both runtime architectures in one Universal package. Measure Node.js and backend dependency sizes before evaluating backend bundling and runtime trimming.
+- **Windows:** Identify the largest Electron / Chromium components, evaluate removing unused locale resources, and explore a WebView2-based shell. Account for runtime installation, offline use, and compatibility costs.
+- **Both platforms:** Record compressed and unpacked sizes for each architecture and set size budgets. Preserve licenses and run regression checks for import, editing, uninstall, recovery, themes, and offline startup. Current builds already contain only production dependencies and the compiled frontend; further optimizations should be guided by measurements.
 
-这些是建议方向，尚未全部实现；欢迎在 Issue 中提供测量数据和可复现方案。
+These are suggested directions and have not all been implemented. Issues with measurements and reproducible proposals are welcome.
 
-## 许可、反馈与贡献
+## License, feedback, and contributions
 
-本项目原创代码按 [PolyForm Noncommercial 1.0.0](LICENSE) 提供。允许许可证规定的非商业用途；商业用途需另外取得作者授权。具体权利与限制以许可证全文为准。分发源码、修改版或应用时应保留 [NOTICE](NOTICE) 及相关许可；独立 Skill 和桌面构建均随附项目许可文件。
+Original project code is provided under [PolyForm Noncommercial 1.0.0](LICENSE). Noncommercial uses permitted by the license are allowed; commercial use requires separate permission from the author. The full license governs the rights and restrictions. Preserve [NOTICE](NOTICE) and the relevant licenses when distributing source, modified versions, or apps. The standalone Skill and desktop builds include the project license files.
 
-第三方依赖、Agent 标识与商标不因本项目许可而重新授权，详见 [第三方说明](THIRD_PARTY_NOTICES.md) 和 [图标来源](agent-skill-decision-maker/references/agent-icons.md)。
+Third-party dependencies, agent logos, and trademarks are not relicensed by this project. See [third-party notices](THIRD_PARTY_NOTICES.md) and [icon sources](agent-skill-decision-maker/references/agent-icons.md).
 
-维护者：[marx0910](https://github.com/marx0910)。反馈问题、提出功能需求或联系商业授权，请提交 [Issue](https://github.com/marx0910/agent-skill-manager/issues)。提交问题时附操作系统、Node.js 版本、复现步骤与去除私人路径的错误输出。欢迎 Pull Request；提交贡献时请确认有权按本项目许可提供相关代码，并附与改动相关的验证结果。
+Maintainer: [marx0910](https://github.com/marx0910). To report a bug, suggest a feature, or discuss commercial licensing, open an [issue](https://github.com/marx0910/agent-skill-manager/issues). Include your operating system, Node.js version, reproduction steps, and error output with private paths removed. Pull requests are welcome. Ensure you have the right to contribute the code under this project's license and include validation relevant to your changes.
 
-## 支持作者
+## Support the author
 
-如果这个项目帮到了你，欢迎 Star、反馈问题或自愿打赏。打赏不会改变项目的非商业许可，也不代表购买商业授权。
+If this project helps you, consider starring it, reporting issues, or making a voluntary donation. Donations do not change the noncommercial license or purchase commercial usage rights.
 
-| 微信 | 支付宝 |
+| WeChat Pay | Alipay |
 | :---: | :---: |
-| ![微信收款码占位图](docs/images/donate-wechat.svg) | ![支付宝收款码占位图](docs/images/donate-alipay.svg) |
-
-**作者替换说明：** 当前是两个不可扫码的占位图。将实际图片放到 `docs/images/donate-wechat.png` 和 `docs/images/donate-alipay.png`，再把上表链接的 `.svg` 改为 `.png` 即可；旧占位 SVG 可删除。
+| ![WeChat Pay QR code placeholder](docs/images/donate-wechat.svg) | ![Alipay QR code placeholder](docs/images/donate-alipay.svg) |
